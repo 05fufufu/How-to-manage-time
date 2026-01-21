@@ -1,0 +1,368 @@
+/* Component Styles */
+
+.main-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.main-header h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Glass Panel Utility */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Form Styles */
+.input-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.input-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.input-form input[type="text"],
+.input-form select {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: rgba(15, 23, 42, 0.6);
+    color: #fff;
+    font-size: 1rem;
+}
+
+.input-form input:focus,
+.input-form select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-glow);
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.checkbox-group {
+    margin-top: 1rem;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: transform 0.1s, filter 0.2s;
+}
+
+.add-btn:hover {
+    filter: brightness(1.1);
+}
+
+.add-btn:active {
+    transform: scale(0.98);
+}
+
+/* Schedule Board */
+.schedule-board {
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.board-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.time-slot-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.time-label {
+    width: 60px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-align: right;
+    padding-right: 1rem;
+}
+
+.slot-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Task Cards */
+.task-card-visual {
+    position: absolute;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-size: 0.9rem;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    border-left: 4px solid rgba(255, 255, 255, 0.3);
+
+    /* Initial Entry Animation */
+    animation: slideIn 0.5s ease-out forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Task Types */
+.type-fixed {
+    background: linear-gradient(90deg, #334155, #475569);
+    color: #cbd5e1;
+    z-index: 5;
+}
+
+.type-must-do {
+    background: linear-gradient(90deg, #be123c, #e11d48);
+    /* Rose Red */
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+}
+
+.type-normal {
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    /* Blue */
+    z-index: 8;
+}
+
+.task-time {
+    margin-right: 10px;
+    opacity: 0.8;
+    font-size: 0.8em;
+}
+
+.unscheduled-area {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 8px;
+}
+
+/* Routine Settings */
+.routine-settings {
+    margin-top: 1rem;
+}
+
+.routine-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.routine-header h3 {
+    margin: 0;
+}
+
+.toggle-icon {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.routine-list {
+    margin-top: 1rem;
+}
+
+.routine-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.routine-time {
+    font-size: 0.85rem;
+    color: var(--secondary);
+    font-weight: 500;
+    min-width: 100px;
+}
+
+.routine-name {
+    flex: 1;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.remove-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+.routine-form {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--glass-border);
+}
+
+.routine-form input[type="time"] {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: rgba(15, 23, 42, 0.6);
+    color: #fff;
+    font-size: 1rem;
+}
+
+.add-routine-btn {
+    width: 100%;
+    padding: 0.75rem;
+    margin-top: 1rem;
+    border: 1px dashed var(--primary);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--primary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.add-routine-btn:hover {
+    background: rgba(139, 92, 246, 0.1);
+}
+
+/* Drag and Drop Styles */
+.drag-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: 1rem;
+}
+
+.drag-handle {
+    color: var(--text-muted);
+    cursor: grab;
+    font-size: 1.2rem;
+    letter-spacing: -3px;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.task-card-visual:hover .drag-handle {
+    opacity: 1;
+}
+
+.task-card-visual.dragging {
+    opacity: 0.5;
+    transform: scale(0.98);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    z-index: 100 !important;
+}
+
+.task-card-visual.drag-over {
+    border: 2px dashed var(--secondary);
+    background: rgba(6, 182, 212, 0.2) !important;
+    transform: scale(1.02);
+}
+
+.task-card-visual[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+/* Drop Target Styles */
+.time-slot-row.drop-target {
+    background: rgba(6, 182, 212, 0.15);
+    border-left: 3px solid var(--secondary);
+}
+
+.time-slot-row.drop-target .slot-line {
+    background: var(--secondary);
+    height: 2px;
+}
+
+/* Pinned Task Indicator */
+.task-card-visual.pinned {
+    border-left: 4px solid #f59e0b;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.task-card-visual.pinned::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 8px;
+    height: 8px;
+    background: #f59e0b;
+    border-radius: 50%;
+}
