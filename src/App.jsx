@@ -6,8 +6,8 @@ import { calculateSchedule, TASK_TYPES } from './utils/scheduler';
 import './styles/app.css';
 
 const DEFAULT_FIXED_ROUTINES = [
-    { id: 'lunch', name: '🍱午餐时刻', type: TASK_TYPES.FIXED, startTime: '12:00', endTime: '13:00', duration: 60, status: 'pending' },
-    { id: 'dinner', name: '🍲晚餐', type: TASK_TYPES.FIXED, startTime: '18:00', endTime: '19:00', duration: 60, status: 'pending' }
+    { id: 'lunch', name: '🍱午餐时刻', type: TASK_TYPES.FIXED, startTime: '12:00', endTime: '13:00', duration: 60, status: 'pending', locked: true },
+    { id: 'dinner', name: '🍲晚餐', type: TASK_TYPES.FIXED, startTime: '18:00', endTime: '19:00', duration: 60, status: 'pending', locked: true }
 ];
 
 function App() {
@@ -25,11 +25,30 @@ function App() {
         setTasks(prev => [...prev, newTask]);
     };
 
+    // Toggle lock state for a task or routine
+    const handleToggleLock = (taskId, isRoutine = false) => {
+        if (isRoutine) {
+            setFixedRoutines(prev => prev.map(routine => {
+                if (routine.id === taskId) {
+                    return { ...routine, locked: !routine.locked };
+                }
+                return routine;
+            }));
+        } else {
+            setTasks(prev => prev.map(task => {
+                if (task.id === taskId) {
+                    return { ...task, locked: !task.locked };
+                }
+                return task;
+            }));
+        }
+    };
+
     // Pin a task to a specific time slot (user dragged task to that time)
     const handlePinTaskToTime = (taskId, time) => {
         setTasks(prev => prev.map(task => {
             if (task.id === taskId) {
-                return { ...task, pinnedTime: time };
+                return { ...task, pinnedTime: time, locked: true };
             }
             // Clear pinnedTime from other tasks that conflict (same time)
             return task;
@@ -40,7 +59,7 @@ function App() {
     const handleUnpinTask = (taskId) => {
         setTasks(prev => prev.map(task => {
             if (task.id === taskId) {
-                return { ...task, pinnedTime: null };
+                return { ...task, pinnedTime: null, locked: false };
             }
             return task;
         }));
@@ -75,6 +94,7 @@ function App() {
                         unscheduled={scheduleData.unscheduled}
                         onPinTaskToTime={handlePinTaskToTime}
                         onUnpinTask={handleUnpinTask}
+                        onToggleLock={handleToggleLock}
                     />
                 </section>
             </main>

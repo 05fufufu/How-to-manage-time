@@ -79,15 +79,17 @@ export const calculateSchedule = (allTasks, fixedRoutines) => {
     // 2. Get pending tasks
     const pendingTasks = allTasks.filter(t => t.status !== TASK_STATUS.DONE);
 
-    // Separate pinned and unpinned
+    // Separate pinned and unpinned tasks
+    // ALL tasks with pinnedTime are placed at their specified position
+    // locked only determines if the slot is protected from displacement
     const pinnedTasks = pendingTasks.filter(t => t.pinnedTime);
-    const unpinnedTasksOriginal = pendingTasks.filter(t => !t.pinnedTime);
+    const unpinnedTasks = pendingTasks.filter(t => !t.pinnedTime);
 
     // Track which tasks have been placed
     const placedTaskIds = new Set();
     const failedPinnedTasks = [];
 
-    // 3. Place PINNED tasks first
+    // 3. Place PINNED tasks first at their specified positions
     pinnedTasks.forEach(task => {
         const slotsNeeded = Math.ceil(task.duration / SLOT_DURATION);
         const startIndex = getSlotIndex(task.pinnedTime);
@@ -103,12 +105,24 @@ export const calculateSchedule = (allTasks, fixedRoutines) => {
             }
 
             if (canPlace) {
-                // Clear any existing non-fixed tasks
+                // Collect displaced tasks that need rescheduling
+                const displacedTaskIds = new Set();
                 for (let j = 0; j < slotsNeeded; j++) {
-                    if (slots[startIndex + j].task && slots[startIndex + j].task.type !== TASK_TYPES.FIXED) {
+                    const existingTask = slots[startIndex + j].task;
+                    if (existingTask && !existingTask.locked && existingTask.type !== TASK_TYPES.FIXED && existingTask.id !== task.id) {
+                        displacedTaskIds.add(existingTask.id);
                         slots[startIndex + j].task = null;
                     }
                 }
+
+                // Add displaced tasks to unpinned list for rescheduling (remove their pinnedTime)
+                displacedTaskIds.forEach(displacedId => {
+                    const displacedTask = unpinnedTasks.find(t => t.id === displacedId) ||
+                        pinnedTasks.find(t => t.id === displacedId);
+                    if (displacedTask && !failedPinnedTasks.some(t => t.id === displacedId)) {
+                        failedPinnedTasks.push({ ...displacedTask, pinnedTime: null, locked: false });
+                    }
+                });
 
                 // Place the pinned task
                 for (let j = 0; j < slotsNeeded; j++) {
@@ -117,20 +131,24 @@ export const calculateSchedule = (allTasks, fixedRoutines) => {
                         isChunk: true,
                         chunkIndex: j
                     };
+                    // Only mark as locked if task is locked
+                    if (task.locked) {
+                        slots[startIndex + j].isLocked = true;
+                    }
                 }
                 placedTaskIds.add(task.id);
             } else {
-                // Conflict with fixed routine - add to failed list to be rescheduled
-                failedPinnedTasks.push(task);
+                // Conflict with fixed/locked routine - add to failed list
+                failedPinnedTasks.push({ ...task, pinnedTime: null });
             }
         } else {
             // Out of bounds - add to failed list
-            failedPinnedTasks.push(task);
+            failedPinnedTasks.push({ ...task, pinnedTime: null });
         }
     });
 
     // 4. Sort unpinned tasks by priority (include failed pinned tasks)
-    const combinedUnpinned = [...unpinnedTasksOriginal, ...failedPinnedTasks];
+    const combinedUnpinned = [...unpinnedTasks.filter(t => !placedTaskIds.has(t.id)), ...failedPinnedTasks];
 
     const sortedUnpinned = combinedUnpinned.sort((a, b) => {
         if (a.type === TASK_TYPES.MUST_DO && b.type !== TASK_TYPES.MUST_DO) return -1;

@@ -366,3 +366,110 @@
     background: #f59e0b;
     border-radius: 50%;
 }
+
+/* Lock Button Styles */
+.lock-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    opacity: 0.6;
+}
+
+.lock-btn:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.1);
+}
+
+.lock-btn.locked {
+    opacity: 1;
+}
+
+/* Locked Task Styles */
+.task-card-visual.locked {
+    border-left: 4px solid #64748b;
+    background: linear-gradient(90deg, rgba(100, 116, 139, 0.3), rgba(100, 116, 139, 0.1)) !important;
+}
+
+.task-card-visual.locked::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg,
+            transparent,
+            transparent 10px,
+            rgba(255, 255, 255, 0.02) 10px,
+            rgba(255, 255, 255, 0.02) 20px);
+    pointer-events: none;
+}
+
+/* Ghost Preview Styles */
+.task-ghost {
+    background: linear-gradient(90deg, rgba(6, 182, 212, 0.3), rgba(139, 92, 246, 0.3));
+    border: 2px dashed var(--secondary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    animation: ghostPulse 1s ease-in-out infinite;
+}
+
+@keyframes ghostPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.01);
+    }
+}
+
+.ghost-content {
+    color: var(--secondary);
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* Shifting Animation for Tasks */
+.task-card-visual.shifting {
+    transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Task Actions Layout */
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Enhanced Drag Handle */
+.task-card-visual:not(.locked):hover .drag-handle {
+    opacity: 1;
+    color: var(--secondary);
+}
+
+/* Dragging State Enhancement */
+.task-card-visual.dragging {
+    opacity: 0.4 !important;
+    transform: scale(0.95);
+    box-shadow: none;
+    z-index: 1 !important;
+}
+
+/* Timeline Container Enhancement */
+.timeline-container {
+    overflow: hidden;
+}
+
+.tasks-layer {
+    pointer-events: auto;
+}
